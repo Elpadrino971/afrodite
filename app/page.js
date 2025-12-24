@@ -21,7 +21,7 @@ import {
   Share2, Lock, Unlock, Crown, Star, TrendingUp, DollarSign, Upload, 
   Image, Video, Camera, Send, Menu, X, ChevronRight, ChevronDown, 
   Globe, Check, Eye, EyeOff, CreditCard, Gift, Users, BarChart3,
-  Plus, Sparkles, Shield, Zap, Play, Bookmark, MoreHorizontal, Flag
+  Plus, Sparkles, Shield, Zap, Play, Bookmark, MoreHorizontal, Flag, Snowflake
 } from 'lucide-react';
 import { translations, getTranslation } from '@/lib/translations';
 
@@ -33,6 +33,37 @@ const languages = [
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
   { code: 'pt', name: 'Português', flag: '🇧🇷' },
 ];
+
+// Snowfall Component
+const Snowfall = () => {
+  return (
+    <>
+      {/* Falling snowflakes */}
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      <div className="snowflake">❆</div>
+      <div className="snowflake">❄</div>
+      <div className="snowflake">❅</div>
+      {/* Snow pile at bottom */}
+      <div className="snow-pile"></div>
+    </>
+  );
+};
 
 export default function App() {
   // State
@@ -308,30 +339,32 @@ export default function App() {
   
   // Components
   
-  // Landing Page
+  // Landing Page with Pink Theme
   const LandingPage = () => (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-violet-900 to-indigo-900">
+    <div className="min-h-screen pink-gradient-hero relative overflow-hidden">
+      <Snowfall />
+      
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-lg border-b border-white/10">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/20 backdrop-blur-lg border-b border-white/30">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
-              <Crown className="w-6 h-6 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-lg">
+              <Crown className="w-6 h-6 text-pink-500" />
             </div>
-            <span className="text-2xl font-bold text-white">FanHub</span>
+            <span className="text-2xl font-bold text-white drop-shadow-lg">FanHub</span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <button className="text-white/80 hover:text-white transition">{t('forCreators')}</button>
-            <button className="text-white/80 hover:text-white transition">{t('forFans')}</button>
-            <LanguageSelector />
+            <button className="text-white/90 hover:text-white transition font-medium">{t('forCreators')}</button>
+            <button className="text-white/90 hover:text-white transition font-medium">{t('forFans')}</button>
+            <LanguageSelector light />
           </nav>
           
           <div className="flex items-center gap-3">
-            <Button variant="ghost" className="text-white" onClick={() => { setAuthMode('login'); setCurrentPage('auth'); }}>
+            <Button variant="ghost" className="text-white hover:bg-white/20" onClick={() => { setAuthMode('login'); setCurrentPage('auth'); }}>
               {t('login')}
             </Button>
-            <Button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
+            <Button className="bg-white text-pink-500 hover:bg-pink-50 shadow-lg" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
               {t('getStarted')}
             </Button>
           </div>
@@ -339,63 +372,63 @@ export default function App() {
       </header>
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4">
+      <section className="pt-32 pb-20 px-4 relative z-10">
         <div className="container mx-auto text-center">
-          <Badge className="mb-6 bg-pink-500/20 text-pink-300 border-pink-500/30">
+          <Badge className="mb-6 bg-white/30 text-white border-white/40 backdrop-blur-sm">
             <Sparkles className="w-4 h-4 mr-2" />
             Premium Content Platform
           </Badge>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
             {t('heroTitle')}
           </h1>
           
-          <p className="text-xl text-white/70 mb-10 max-w-2xl mx-auto">
+          <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto drop-shadow">
             {t('heroSubtitle')}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Button size="lg" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-lg px-8" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
+            <Button size="lg" className="bg-white text-pink-500 hover:bg-pink-50 text-lg px-8 shadow-xl" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
               {t('getStarted')}
               <ChevronRight className="w-5 h-5 ml-2" />
             </Button>
-            <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 text-lg px-8">
+            <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/20 text-lg px-8 backdrop-blur-sm">
               {t('forCreators')}
             </Button>
           </div>
           
           {/* Stats */}
           <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-white mb-2">10K+</div>
-              <div className="text-white/60">Creators</div>
+            <div className="text-center silver-card rounded-2xl p-6">
+              <div className="text-4xl font-bold text-pink-500 mb-2">10K+</div>
+              <div className="text-gray-600">Creators</div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-white mb-2">500K+</div>
-              <div className="text-white/60">Users</div>
+            <div className="text-center silver-card rounded-2xl p-6">
+              <div className="text-4xl font-bold text-pink-500 mb-2">500K+</div>
+              <div className="text-gray-600">Users</div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-white mb-2">€5M+</div>
-              <div className="text-white/60">Earnings</div>
+            <div className="text-center silver-card rounded-2xl p-6">
+              <div className="text-4xl font-bold text-pink-500 mb-2">€5M+</div>
+              <div className="text-gray-600">Earnings</div>
             </div>
           </div>
         </div>
       </section>
       
       {/* Features Section */}
-      <section className="py-20 px-4 bg-black/20">
+      <section className="py-20 px-4 bg-white/10 backdrop-blur-sm relative z-10">
         <div className="container mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-16 drop-shadow-lg">
             {t('forCreators')} & {t('forFans')}
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* For Creators */}
-            <Card className="bg-gradient-to-br from-pink-500/10 to-purple-500/10 border-pink-500/20 backdrop-blur-lg">
+            <Card className="silver-card border-0 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-white flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center">
-                    <Crown className="w-6 h-6 text-pink-400" />
+                <CardTitle className="text-pink-600 flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center shadow-lg">
+                    <Crown className="w-6 h-6 text-white" />
                   </div>
                   {t('forCreators')}
                 </CardTitle>
@@ -407,18 +440,18 @@ export default function App() {
                 <FeatureItem icon={<Shield className="w-5 h-5" />} text="80% revenue share" />
               </CardContent>
               <CardFooter>
-                <Button className="w-full bg-pink-500 hover:bg-pink-600" onClick={() => { setAuthForm(prev => ({ ...prev, isCreator: true })); setAuthMode('register'); setCurrentPage('auth'); }}>
+                <Button className="w-full bg-gradient-to-r from-pink-400 to-pink-600 hover:from-pink-500 hover:to-pink-700 text-white shadow-lg" onClick={() => { setAuthForm(prev => ({ ...prev, isCreator: true })); setAuthMode('register'); setCurrentPage('auth'); }}>
                   {t('becomeCreator')}
                 </Button>
               </CardFooter>
             </Card>
             
             {/* For Fans */}
-            <Card className="bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border-purple-500/20 backdrop-blur-lg">
+            <Card className="silver-card border-0 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-white flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
-                    <Heart className="w-6 h-6 text-purple-400" />
+                <CardTitle className="text-pink-600 flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-300 to-pink-500 flex items-center justify-center shadow-lg">
+                    <Heart className="w-6 h-6 text-white" />
                   </div>
                   {t('forFans')}
                 </CardTitle>
@@ -430,7 +463,7 @@ export default function App() {
                 <FeatureItem icon={<Gift className="w-5 h-5" />} text={t('sendTip')} />
               </CardContent>
               <CardFooter>
-                <Button className="w-full bg-purple-500 hover:bg-purple-600" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
+                <Button className="w-full bg-white text-pink-500 border-2 border-pink-400 hover:bg-pink-50 shadow-lg" onClick={() => { setAuthMode('register'); setCurrentPage('auth'); }}>
                   {t('getStarted')}
                 </Button>
               </CardFooter>
@@ -440,28 +473,28 @@ export default function App() {
       </section>
       
       {/* Footer */}
-      <footer className="py-12 px-4 border-t border-white/10">
+      <footer className="py-12 px-4 border-t border-white/20 relative z-10 pb-24">
         <div className="container mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
-                <Crown className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center shadow-lg">
+                <Crown className="w-5 h-5 text-pink-500" />
               </div>
               <span className="text-xl font-bold text-white">FanHub</span>
             </div>
             
-            <div className="flex items-center gap-6 text-white/60">
+            <div className="flex items-center gap-6 text-white/80">
               <button className="hover:text-white transition">{t('terms')}</button>
               <button className="hover:text-white transition">{t('privacy')}</button>
               <button className="hover:text-white transition">{t('support')}</button>
               <button className="hover:text-white transition">{t('contact')}</button>
             </div>
             
-            <LanguageSelector />
+            <LanguageSelector light />
           </div>
           
-          <div className="text-center text-white/40 mt-8">
-            © 2025 FanHub. All rights reserved.
+          <div className="text-center text-white/60 mt-8">
+            © 2025 FanHub. All rights reserved. ❄️
           </div>
         </div>
       </footer>
@@ -469,21 +502,21 @@ export default function App() {
   );
   
   // Language Selector Component
-  const LanguageSelector = () => (
+  const LanguageSelector = ({ light }) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="text-white/80 hover:text-white">
+        <Button variant="ghost" className={light ? "text-white/90 hover:text-white hover:bg-white/20" : "text-pink-600 hover:bg-pink-100"}>
           <Globe className="w-4 h-4 mr-2" />
           {languages.find(l => l.code === language)?.flag}
           <ChevronDown className="w-4 h-4 ml-2" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent className="silver-card border-gray-200">
         {languages.map(lang => (
-          <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)}>
+          <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)} className="hover:bg-pink-50">
             <span className="mr-2">{lang.flag}</span>
             {lang.name}
-            {language === lang.code && <Check className="w-4 h-4 ml-auto" />}
+            {language === lang.code && <Check className="w-4 h-4 ml-auto text-pink-500" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -492,27 +525,29 @@ export default function App() {
   
   // Feature Item Component
   const FeatureItem = ({ icon, text }) => (
-    <div className="flex items-center gap-3 text-white/80">
-      <div className="text-pink-400">{icon}</div>
+    <div className="flex items-center gap-3 text-gray-700">
+      <div className="text-pink-500">{icon}</div>
       <span>{text}</span>
     </div>
   );
   
-  // Auth Page
+  // Auth Page with Pink Theme
   const AuthPage = () => (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-violet-900 to-indigo-900 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md bg-white/10 backdrop-blur-lg border-white/20">
+    <div className="min-h-screen pink-gradient-hero flex items-center justify-center p-4 relative overflow-hidden">
+      <Snowfall />
+      
+      <Card className="w-full max-w-md silver-card border-0 shadow-2xl relative z-10">
         <CardHeader className="text-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center mx-auto mb-4 shadow-lg">
             <Crown className="w-8 h-8 text-white" />
           </div>
-          <CardTitle className="text-2xl text-white">
+          <CardTitle className="text-2xl text-pink-600">
             {authMode === 'login' ? t('login') : t('createAccount')}
           </CardTitle>
-          <CardDescription className="text-white/60">
+          <CardDescription className="text-gray-500">
             {authMode === 'login' ? t('noAccount') : t('alreadyHaveAccount')}
             <button 
-              className="text-pink-400 ml-2 hover:underline"
+              className="text-pink-500 ml-2 hover:underline font-medium"
               onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
             >
               {authMode === 'login' ? t('register') : t('login')}
@@ -525,9 +560,9 @@ export default function App() {
             {authMode === 'register' && (
               <>
                 <div>
-                  <Label className="text-white/80">{t('username')}</Label>
+                  <Label className="text-gray-600">{t('username')}</Label>
                   <Input 
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                    className="bg-white border-gray-300 text-gray-800 focus:border-pink-400 focus:ring-pink-400"
                     placeholder="@username"
                     value={authForm.username}
                     onChange={(e) => setAuthForm({ ...authForm, username: e.target.value })}
@@ -535,9 +570,9 @@ export default function App() {
                   />
                 </div>
                 <div>
-                  <Label className="text-white/80">{t('displayName')}</Label>
+                  <Label className="text-gray-600">{t('displayName')}</Label>
                   <Input 
-                    className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                    className="bg-white border-gray-300 text-gray-800 focus:border-pink-400 focus:ring-pink-400"
                     placeholder="Your Name"
                     value={authForm.displayName}
                     onChange={(e) => setAuthForm({ ...authForm, displayName: e.target.value })}
@@ -547,10 +582,10 @@ export default function App() {
             )}
             
             <div>
-              <Label className="text-white/80">{t('email')}</Label>
+              <Label className="text-gray-600">{t('email')}</Label>
               <Input 
                 type="email"
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                className="bg-white border-gray-300 text-gray-800 focus:border-pink-400 focus:ring-pink-400"
                 placeholder="email@example.com"
                 value={authForm.email}
                 onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
@@ -559,10 +594,10 @@ export default function App() {
             </div>
             
             <div>
-              <Label className="text-white/80">{t('password')}</Label>
+              <Label className="text-gray-600">{t('password')}</Label>
               <Input 
                 type="password"
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                className="bg-white border-gray-300 text-gray-800 focus:border-pink-400 focus:ring-pink-400"
                 placeholder="••••••••"
                 value={authForm.password}
                 onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
@@ -571,29 +606,29 @@ export default function App() {
             </div>
             
             {authMode === 'register' && (
-              <div className="flex items-center gap-3 p-4 rounded-lg bg-pink-500/10 border border-pink-500/20">
+              <div className="flex items-center gap-3 p-4 rounded-lg bg-pink-50 border border-pink-200">
                 <Switch 
                   checked={authForm.isCreator}
                   onCheckedChange={(checked) => setAuthForm({ ...authForm, isCreator: checked })}
                 />
                 <div>
-                  <div className="text-white font-medium flex items-center gap-2">
-                    <Crown className="w-4 h-4 text-pink-400" />
+                  <div className="text-pink-600 font-medium flex items-center gap-2">
+                    <Crown className="w-4 h-4" />
                     {t('becomeCreator')}
                   </div>
-                  <div className="text-white/60 text-sm">{t('earnMoney')}</div>
+                  <div className="text-gray-500 text-sm">{t('earnMoney')}</div>
                 </div>
               </div>
             )}
             
-            <Button type="submit" className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700" disabled={loading}>
+            <Button type="submit" className="w-full bg-gradient-to-r from-pink-400 to-pink-600 hover:from-pink-500 hover:to-pink-700 text-white shadow-lg" disabled={loading}>
               {loading ? t('loading') : (authMode === 'login' ? t('login') : t('createAccount'))}
             </Button>
           </form>
           
           {authMode === 'login' && (
             <div className="mt-4 text-center">
-              <button className="text-pink-400 hover:underline text-sm">
+              <button className="text-pink-500 hover:underline text-sm">
                 {t('forgotPassword')}
               </button>
             </div>
@@ -601,7 +636,7 @@ export default function App() {
         </CardContent>
         
         <CardFooter className="justify-center">
-          <button className="text-white/60 hover:text-white text-sm" onClick={() => setCurrentPage('landing')}>
+          <button className="text-gray-500 hover:text-pink-500 text-sm" onClick={() => setCurrentPage('landing')}>
             ← {t('home')}
           </button>
         </CardFooter>
@@ -609,24 +644,26 @@ export default function App() {
     </div>
   );
   
-  // Main App Layout
+  // Main App Layout with Pink Theme
   const MainLayout = ({ children }) => (
-    <div className="min-h-screen bg-gray-950">
+    <div className="min-h-screen pink-gradient-bg relative overflow-hidden">
+      <Snowfall />
+      
       {/* Mobile Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-pink-200 shadow-sm">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center shadow">
               <Crown className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-white">FanHub</span>
+            <span className="text-xl font-bold text-pink-600">FanHub</span>
           </div>
           
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-white">
+            <Button variant="ghost" size="icon" className="text-pink-500">
               <Bell className="w-5 h-5" />
             </Button>
-            <Button variant="ghost" size="icon" className="text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <Button variant="ghost" size="icon" className="text-pink-500" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </Button>
           </div>
@@ -635,15 +672,15 @@ export default function App() {
       
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-gray-900/95 pt-16">
+        <div className="lg:hidden fixed inset-0 z-40 bg-white/95 backdrop-blur-lg pt-16">
           <nav className="p-4 space-y-2">
             {navItems.map(item => (
               <button
                 key={item.page}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition ${
                   currentPage === item.page 
-                    ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-white' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-gradient-to-r from-pink-100 to-pink-200 text-pink-600' 
+                    : 'text-gray-600 hover:text-pink-600 hover:bg-pink-50'
                 }`}
                 onClick={() => { setCurrentPage(item.page); setMobileMenuOpen(false); }}
               >
@@ -651,9 +688,9 @@ export default function App() {
                 <span>{t(item.label)}</span>
               </button>
             ))}
-            <Separator className="bg-gray-800 my-4" />
+            <Separator className="bg-pink-200 my-4" />
             <button
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition"
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition"
               onClick={handleLogout}
             >
               <LogOut className="w-5 h-5" />
@@ -663,14 +700,14 @@ export default function App() {
         </div>
       )}
       
-      <div className="flex">
+      <div className="flex relative z-10">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex flex-col w-64 h-screen fixed left-0 top-0 bg-gray-900 border-r border-gray-800 p-4">
+        <aside className="hidden lg:flex flex-col w-64 h-screen fixed left-0 top-0 silver-card border-r-0 shadow-xl p-4">
           <div className="flex items-center gap-2 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center shadow-lg">
               <Crown className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold text-white">FanHub</span>
+            <span className="text-2xl font-bold text-pink-600">FanHub</span>
           </div>
           
           <nav className="flex-1 space-y-2">
@@ -679,8 +716,8 @@ export default function App() {
                 key={item.page}
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition ${
                   currentPage === item.page 
-                    ? 'bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-white' 
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-gradient-to-r from-pink-400 to-pink-500 text-white shadow-lg' 
+                    : 'text-gray-600 hover:text-pink-600 hover:bg-pink-50'
                 }`}
                 onClick={() => setCurrentPage(item.page)}
               >
@@ -693,33 +730,33 @@ export default function App() {
           {/* User Card */}
           <div className="mt-auto">
             <LanguageSelector />
-            <Separator className="bg-gray-800 my-4" />
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-800/50">
-              <Avatar>
+            <Separator className="bg-pink-200 my-4" />
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-pink-50 border border-pink-200">
+              <Avatar className="border-2 border-pink-300">
                 <AvatarImage src={user?.avatarUrl} />
-                <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
+                <AvatarFallback className="bg-pink-200 text-pink-600">{user?.displayName?.[0] || 'U'}</AvatarFallback>
               </Avatar>
               <div className="flex-1 min-w-0">
-                <div className="text-white font-medium truncate">{user?.displayName}</div>
-                <div className="text-gray-400 text-sm truncate">@{user?.username}</div>
+                <div className="text-pink-600 font-medium truncate">{user?.displayName}</div>
+                <div className="text-gray-500 text-sm truncate">@{user?.username}</div>
               </div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-gray-400">
+                  <Button variant="ghost" size="icon" className="text-gray-500 hover:text-pink-500">
                     <MoreHorizontal className="w-5 h-5" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  <DropdownMenuItem onClick={() => setCurrentPage('profile')}>
+                <DropdownMenuContent className="silver-card">
+                  <DropdownMenuItem onClick={() => setCurrentPage('profile')} className="hover:bg-pink-50">
                     <User className="w-4 h-4 mr-2" />
                     {t('profile')}
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setCurrentPage('settings')}>
+                  <DropdownMenuItem onClick={() => setCurrentPage('settings')} className="hover:bg-pink-50">
                     <Settings className="w-4 h-4 mr-2" />
                     {t('settings')}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-red-400">
+                  <DropdownMenuItem onClick={handleLogout} className="text-red-500 hover:bg-red-50">
                     <LogOut className="w-4 h-4 mr-2" />
                     {t('logout')}
                   </DropdownMenuItem>
@@ -730,13 +767,13 @@ export default function App() {
         </aside>
         
         {/* Main Content */}
-        <main className="flex-1 lg:ml-64 min-h-screen pt-16 lg:pt-0">
+        <main className="flex-1 lg:ml-64 min-h-screen pt-16 lg:pt-0 pb-24">
           {children}
         </main>
       </div>
       
       {/* Mobile Bottom Nav */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-gray-900/95 backdrop-blur-lg border-t border-gray-800 px-2 py-2">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-pink-200 px-2 py-2 z-40 shadow-lg">
         <div className="flex justify-around">
           {mobileNavItems.map(item => (
             <button
@@ -776,7 +813,10 @@ export default function App() {
   const HomePage = () => (
     <MainLayout>
       <div className="max-w-2xl mx-auto p-4 pb-20 lg:pb-4">
-        <h1 className="text-2xl font-bold text-white mb-6">{t('home')}</h1>
+        <h1 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+          <Snowflake className="w-6 h-6" />
+          {t('home')}
+        </h1>
         
         {/* Create Post (for creators) */}
         {user?.isCreator && <CreatePostCard onPost={handleCreatePost} t={t} />}
@@ -784,12 +824,12 @@ export default function App() {
         {/* Posts Feed */}
         <div className="space-y-4">
           {posts.length === 0 ? (
-            <Card className="bg-gray-900 border-gray-800">
+            <Card className="silver-card border-0 shadow-lg">
               <CardContent className="py-12 text-center">
-                <Search className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                <h3 className="text-white font-medium mb-2">{t('noResults')}</h3>
-                <p className="text-gray-400 mb-4">{t('explore')} creators to see their posts</p>
-                <Button onClick={() => setCurrentPage('explore')}>
+                <Search className="w-12 h-12 text-pink-300 mx-auto mb-4" />
+                <h3 className="text-pink-600 font-medium mb-2">{t('noResults')}</h3>
+                <p className="text-gray-500 mb-4">{t('explore')} creators to see their posts</p>
+                <Button className="bg-gradient-to-r from-pink-400 to-pink-600 text-white" onClick={() => setCurrentPage('explore')}>
                   {t('explore')}
                 </Button>
               </CardContent>
@@ -816,18 +856,21 @@ export default function App() {
     <MainLayout>
       <div className="max-w-6xl mx-auto p-4 pb-20 lg:pb-4">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-white">{t('explore')}</h1>
+          <h1 className="text-2xl font-bold text-pink-600 flex items-center gap-2">
+            <Sparkles className="w-6 h-6" />
+            {t('explore')}
+          </h1>
           <div className="relative w-64">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-pink-400" />
             <Input 
-              className="pl-10 bg-gray-900 border-gray-800 text-white"
+              className="pl-10 bg-white border-pink-200 text-gray-800 focus:border-pink-400 shadow-sm"
               placeholder={t('searchCreators')}
             />
           </div>
         </div>
         
         {/* Featured Creators */}
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-semibold text-pink-600 mb-4 flex items-center gap-2">
           <Star className="w-5 h-5 text-yellow-500" />
           Featured Creators
         </h2>
@@ -846,11 +889,11 @@ export default function App() {
         </div>
         
         {creators.length === 0 && (
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="silver-card border-0 shadow-lg">
             <CardContent className="py-12 text-center">
-              <Users className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-white font-medium mb-2">No creators yet</h3>
-              <p className="text-gray-400">{t('becomeCreator')} to be the first!</p>
+              <Users className="w-12 h-12 text-pink-300 mx-auto mb-4" />
+              <h3 className="text-pink-600 font-medium mb-2">No creators yet</h3>
+              <p className="text-gray-500">{t('becomeCreator')} to be the first!</p>
             </CardContent>
           </Card>
         )}
@@ -862,7 +905,10 @@ export default function App() {
   const DashboardPage = () => (
     <MainLayout>
       <div className="max-w-6xl mx-auto p-4 pb-20 lg:pb-4">
-        <h1 className="text-2xl font-bold text-white mb-6">{t('creatorDashboard')}</h1>
+        <h1 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+          <BarChart3 className="w-6 h-6" />
+          {t('creatorDashboard')}
+        </h1>
         
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -894,10 +940,10 @@ export default function App() {
         
         {/* Quick Actions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="silver-card border-0 shadow-lg">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <Upload className="w-5 h-5 text-pink-500" />
+              <CardTitle className="text-pink-600 flex items-center gap-2">
+                <Upload className="w-5 h-5" />
                 {t('uploadContent')}
               </CardTitle>
             </CardHeader>
@@ -906,20 +952,20 @@ export default function App() {
             </CardContent>
           </Card>
           
-          <Card className="bg-gray-900 border-gray-800">
+          <Card className="silver-card border-0 shadow-lg">
             <CardHeader>
-              <CardTitle className="text-white flex items-center gap-2">
-                <Settings className="w-5 h-5 text-purple-500" />
+              <CardTitle className="text-pink-600 flex items-center gap-2">
+                <Settings className="w-5 h-5" />
                 {t('subscriptionPrice')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div>
-                  <Label className="text-gray-400">{t('monthlySubscription')}</Label>
+                  <Label className="text-gray-500">{t('monthlySubscription')}</Label>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-2xl font-bold text-white">€{user?.subscriptionPrice || 9.99}</span>
-                    <span className="text-gray-400">{t('perMonth')}</span>
+                    <span className="text-2xl font-bold text-pink-600">€{user?.subscriptionPrice || 9.99}</span>
+                    <span className="text-gray-500">{t('perMonth')}</span>
                   </div>
                 </div>
                 <EditPriceDialog user={user} onUpdate={handleUpdateProfile} t={t} />
@@ -940,38 +986,41 @@ export default function App() {
     return (
       <MainLayout>
         <div className="max-w-4xl mx-auto p-4 pb-20 lg:pb-4">
-          <h1 className="text-2xl font-bold text-white mb-6">{t('messages')}</h1>
+          <h1 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+            <Mail className="w-6 h-6" />
+            {t('messages')}
+          </h1>
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Conversations List */}
-            <Card className="bg-gray-900 border-gray-800 lg:col-span-1">
+            <Card className="silver-card border-0 shadow-lg lg:col-span-1">
               <CardHeader>
-                <CardTitle className="text-white text-lg">Conversations</CardTitle>
+                <CardTitle className="text-pink-600 text-lg">Conversations</CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <ScrollArea className="h-[60vh]">
                   {conversations.length === 0 ? (
-                    <div className="p-4 text-center text-gray-400">
+                    <div className="p-4 text-center text-gray-500">
                       No conversations yet
                     </div>
                   ) : (
                     conversations.map(convo => (
                       <button
                         key={convo.id}
-                        className={`w-full flex items-center gap-3 p-4 hover:bg-gray-800 transition ${
-                          selectedConversation?.id === convo.id ? 'bg-gray-800' : ''
+                        className={`w-full flex items-center gap-3 p-4 hover:bg-pink-50 transition ${
+                          selectedConversation?.id === convo.id ? 'bg-pink-50' : ''
                         }`}
                         onClick={() => setSelectedConversation(convo)}
                       >
-                        <Avatar>
+                        <Avatar className="border-2 border-pink-200">
                           <AvatarImage src={convo.participantDetails?.find(p => p.id !== user?.id)?.avatarUrl} />
-                          <AvatarFallback>U</AvatarFallback>
+                          <AvatarFallback className="bg-pink-100 text-pink-600">U</AvatarFallback>
                         </Avatar>
                         <div className="flex-1 text-left min-w-0">
-                          <div className="text-white font-medium truncate">
+                          <div className="text-pink-600 font-medium truncate">
                             {convo.participantDetails?.find(p => p.id !== user?.id)?.displayName || 'User'}
                           </div>
-                          <div className="text-gray-400 text-sm truncate">{convo.lastMessage}</div>
+                          <div className="text-gray-500 text-sm truncate">{convo.lastMessage}</div>
                         </div>
                       </button>
                     ))
@@ -981,14 +1030,14 @@ export default function App() {
             </Card>
             
             {/* Chat Area */}
-            <Card className="bg-gray-900 border-gray-800 lg:col-span-2">
+            <Card className="silver-card border-0 shadow-lg lg:col-span-2">
               {selectedConversation ? (
                 <ChatWindow conversation={selectedConversation} user={user} t={t} />
               ) : (
                 <CardContent className="flex items-center justify-center h-[60vh]">
                   <div className="text-center">
-                    <Mail className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                    <p className="text-gray-400">Select a conversation</p>
+                    <Mail className="w-12 h-12 text-pink-300 mx-auto mb-4" />
+                    <p className="text-gray-500">Select a conversation</p>
                   </div>
                 </CardContent>
               )}
@@ -1004,36 +1053,36 @@ export default function App() {
     <MainLayout>
       <div className="max-w-4xl mx-auto pb-20 lg:pb-4">
         {/* Banner */}
-        <div className="h-48 bg-gradient-to-r from-pink-500 to-purple-600 relative">
+        <div className="h-48 bg-gradient-to-r from-pink-400 to-pink-600 relative rounded-b-3xl shadow-lg">
           {user?.bannerUrl && (
-            <img src={user.bannerUrl} alt="Banner" className="w-full h-full object-cover" />
+            <img src={user.bannerUrl} alt="Banner" className="w-full h-full object-cover rounded-b-3xl" />
           )}
         </div>
         
         {/* Profile Info */}
         <div className="px-4">
           <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-16 mb-6">
-            <Avatar className="w-32 h-32 border-4 border-gray-950">
+            <Avatar className="w-32 h-32 border-4 border-white shadow-xl">
               <AvatarImage src={user?.avatarUrl} />
-              <AvatarFallback className="text-4xl">{user?.displayName?.[0] || 'U'}</AvatarFallback>
+              <AvatarFallback className="text-4xl bg-pink-100 text-pink-600">{user?.displayName?.[0] || 'U'}</AvatarFallback>
             </Avatar>
             
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
-                <h1 className="text-2xl font-bold text-white">{user?.displayName}</h1>
+                <h1 className="text-2xl font-bold text-pink-600">{user?.displayName}</h1>
                 {user?.isVerified && (
                   <Badge className="bg-blue-500">
                     <Check className="w-3 h-3" />
                   </Badge>
                 )}
                 {user?.isCreator && (
-                  <Badge className="bg-pink-500">
+                  <Badge className="bg-gradient-to-r from-pink-400 to-pink-600 text-white">
                     <Crown className="w-3 h-3 mr-1" />
                     Creator
                   </Badge>
                 )}
               </div>
-              <p className="text-gray-400">@{user?.username}</p>
+              <p className="text-gray-500">@{user?.username}</p>
             </div>
             
             <EditProfileDialog user={user} onUpdate={handleUpdateProfile} t={t} />
@@ -1041,27 +1090,27 @@ export default function App() {
           
           {/* Bio */}
           {user?.bio && (
-            <p className="text-white mb-6">{user.bio}</p>
+            <p className="text-gray-700 mb-6">{user.bio}</p>
           )}
           
           {/* Stats */}
           <div className="flex gap-6 mb-6">
             <div>
-              <span className="text-white font-bold">{user?.subscriberCount || 0}</span>
-              <span className="text-gray-400 ml-1">{t('subscribers')}</span>
+              <span className="text-pink-600 font-bold">{user?.subscriberCount || 0}</span>
+              <span className="text-gray-500 ml-1">{t('subscribers')}</span>
             </div>
             <div>
-              <span className="text-white font-bold">{user?.postCount || 0}</span>
-              <span className="text-gray-400 ml-1">{t('posts')}</span>
+              <span className="text-pink-600 font-bold">{user?.postCount || 0}</span>
+              <span className="text-gray-500 ml-1">{t('posts')}</span>
             </div>
           </div>
           
           {/* My Posts */}
-          <Tabs defaultValue="posts">
-            <TabsList className="bg-gray-800">
-              <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
-              <TabsTrigger value="photos">{t('photos')}</TabsTrigger>
-              <TabsTrigger value="videos">{t('videos')}</TabsTrigger>
+          <Tabs defaultValue="posts" className="silver-card rounded-xl p-4 border-0 shadow-lg">
+            <TabsList className="bg-pink-100">
+              <TabsTrigger value="posts" className="data-[state=active]:bg-white data-[state=active]:text-pink-600">{t('posts')}</TabsTrigger>
+              <TabsTrigger value="photos" className="data-[state=active]:bg-white data-[state=active]:text-pink-600">{t('photos')}</TabsTrigger>
+              <TabsTrigger value="videos" className="data-[state=active]:bg-white data-[state=active]:text-pink-600">{t('videos')}</TabsTrigger>
             </TabsList>
             
             <TabsContent value="posts" className="mt-4 space-y-4">
@@ -1101,7 +1150,7 @@ export default function App() {
       return (
         <MainLayout>
           <div className="flex items-center justify-center h-screen">
-            <p className="text-gray-400">No creator selected</p>
+            <p className="text-gray-500">No creator selected</p>
           </div>
         </MainLayout>
       );
@@ -1111,13 +1160,13 @@ export default function App() {
       <MainLayout>
         <div className="max-w-4xl mx-auto pb-20 lg:pb-4">
           {/* Banner */}
-          <div className="h-48 bg-gradient-to-r from-pink-500 to-purple-600 relative">
+          <div className="h-48 bg-gradient-to-r from-pink-400 to-pink-600 relative rounded-b-3xl shadow-lg">
             {selectedCreator.bannerUrl && (
-              <img src={selectedCreator.bannerUrl} alt="Banner" className="w-full h-full object-cover" />
+              <img src={selectedCreator.bannerUrl} alt="Banner" className="w-full h-full object-cover rounded-b-3xl" />
             )}
             <Button 
               variant="ghost" 
-              className="absolute top-4 left-4 text-white bg-black/30"
+              className="absolute top-4 left-4 text-white bg-black/30 hover:bg-black/50"
               onClick={() => setCurrentPage('explore')}
             >
               ← Back
@@ -1127,32 +1176,32 @@ export default function App() {
           {/* Profile Info */}
           <div className="px-4">
             <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-16 mb-6">
-              <Avatar className="w-32 h-32 border-4 border-gray-950">
+              <Avatar className="w-32 h-32 border-4 border-white shadow-xl">
                 <AvatarImage src={selectedCreator.avatarUrl} />
-                <AvatarFallback className="text-4xl">{selectedCreator.displayName?.[0] || 'C'}</AvatarFallback>
+                <AvatarFallback className="text-4xl bg-pink-100 text-pink-600">{selectedCreator.displayName?.[0] || 'C'}</AvatarFallback>
               </Avatar>
               
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="text-2xl font-bold text-white">{selectedCreator.displayName}</h1>
+                  <h1 className="text-2xl font-bold text-pink-600">{selectedCreator.displayName}</h1>
                   {selectedCreator.isVerified && (
                     <Badge className="bg-blue-500">
                       <Check className="w-3 h-3" />
                     </Badge>
                   )}
                 </div>
-                <p className="text-gray-400">@{selectedCreator.username}</p>
+                <p className="text-gray-500">@{selectedCreator.username}</p>
               </div>
               
               <div className="flex gap-2">
                 {isSubscribed(selectedCreator.id) ? (
-                  <Button variant="outline" className="border-pink-500 text-pink-500">
+                  <Button variant="outline" className="border-pink-400 text-pink-500 hover:bg-pink-50">
                     <Check className="w-4 h-4 mr-2" />
                     {t('subscribed')}
                   </Button>
                 ) : (
                   <Button 
-                    className="bg-gradient-to-r from-pink-500 to-purple-600"
+                    className="bg-gradient-to-r from-pink-400 to-pink-600 text-white shadow-lg"
                     onClick={() => handleSubscribe(selectedCreator.id)}
                   >
                     {t('subscribe')} - €{selectedCreator.subscriptionPrice}{t('perMonth')}
@@ -1164,18 +1213,18 @@ export default function App() {
             
             {/* Bio */}
             {selectedCreator.bio && (
-              <p className="text-white mb-6">{selectedCreator.bio}</p>
+              <p className="text-gray-700 mb-6">{selectedCreator.bio}</p>
             )}
             
             {/* Stats */}
             <div className="flex gap-6 mb-6">
               <div>
-                <span className="text-white font-bold">{selectedCreator.subscriberCount || 0}</span>
-                <span className="text-gray-400 ml-1">{t('subscribers')}</span>
+                <span className="text-pink-600 font-bold">{selectedCreator.subscriberCount || 0}</span>
+                <span className="text-gray-500 ml-1">{t('subscribers')}</span>
               </div>
               <div>
-                <span className="text-white font-bold">{selectedCreator.postCount || 0}</span>
-                <span className="text-gray-400 ml-1">{t('posts')}</span>
+                <span className="text-pink-600 font-bold">{selectedCreator.postCount || 0}</span>
+                <span className="text-gray-500 ml-1">{t('posts')}</span>
               </div>
             </div>
             
@@ -1202,66 +1251,66 @@ export default function App() {
   
   const StatCard = ({ icon, label, value, color }) => {
     const colors = {
-      pink: 'from-pink-500/20 to-pink-600/20 border-pink-500/30',
-      green: 'from-green-500/20 to-green-600/20 border-green-500/30',
-      blue: 'from-blue-500/20 to-blue-600/20 border-blue-500/30',
-      purple: 'from-purple-500/20 to-purple-600/20 border-purple-500/30',
+      pink: 'from-pink-100 to-pink-200 border-pink-300',
+      green: 'from-green-100 to-green-200 border-green-300',
+      blue: 'from-blue-100 to-blue-200 border-blue-300',
+      purple: 'from-purple-100 to-purple-200 border-purple-300',
     };
     
     const iconColors = {
-      pink: 'text-pink-400',
-      green: 'text-green-400',
-      blue: 'text-blue-400',
-      purple: 'text-purple-400',
+      pink: 'text-pink-500',
+      green: 'text-green-500',
+      blue: 'text-blue-500',
+      purple: 'text-purple-500',
     };
     
     return (
-      <Card className={`bg-gradient-to-br ${colors[color]} border`}>
+      <Card className={`bg-gradient-to-br ${colors[color]} border shadow-lg`}>
         <CardContent className="p-4">
           <div className={`${iconColors[color]} mb-2`}>{icon}</div>
-          <div className="text-2xl font-bold text-white">{value}</div>
-          <div className="text-gray-400 text-sm">{label}</div>
+          <div className="text-2xl font-bold text-gray-800">{value}</div>
+          <div className="text-gray-600 text-sm">{label}</div>
         </CardContent>
       </Card>
     );
   };
   
   const CreatorCard = ({ creator, onSubscribe, isSubscribed, onViewProfile, t }) => (
-    <Card className="bg-gray-900 border-gray-800 overflow-hidden hover:border-pink-500/50 transition cursor-pointer" onClick={onViewProfile}>
-      <div className="h-24 bg-gradient-to-r from-pink-500/30 to-purple-500/30">
+    <Card className="silver-card border-0 shadow-lg overflow-hidden hover:shadow-xl transition cursor-pointer" onClick={onViewProfile}>
+      <div className="h-24 bg-gradient-to-r from-pink-300 to-pink-500">
         {creator.bannerUrl && (
           <img src={creator.bannerUrl} alt="Banner" className="w-full h-full object-cover" />
         )}
       </div>
       <CardContent className="pt-0 -mt-8">
-        <Avatar className="w-16 h-16 border-4 border-gray-900">
+        <Avatar className="w-16 h-16 border-4 border-white shadow-lg">
           <AvatarImage src={creator.avatarUrl} />
-          <AvatarFallback>{creator.displayName?.[0] || 'C'}</AvatarFallback>
+          <AvatarFallback className="bg-pink-100 text-pink-600">{creator.displayName?.[0] || 'C'}</AvatarFallback>
         </Avatar>
         
         <div className="mt-2">
           <div className="flex items-center gap-2">
-            <h3 className="text-white font-semibold">{creator.displayName}</h3>
+            <h3 className="text-pink-600 font-semibold">{creator.displayName}</h3>
             {creator.isVerified && (
               <Badge className="bg-blue-500 h-5 w-5 p-0 flex items-center justify-center">
                 <Check className="w-3 h-3" />
               </Badge>
             )}
           </div>
-          <p className="text-gray-400 text-sm">@{creator.username}</p>
+          <p className="text-gray-500 text-sm">@{creator.username}</p>
         </div>
         
         {creator.bio && (
-          <p className="text-gray-300 text-sm mt-2 line-clamp-2">{creator.bio}</p>
+          <p className="text-gray-600 text-sm mt-2 line-clamp-2">{creator.bio}</p>
         )}
         
-        <div className="flex items-center gap-4 mt-3 text-sm text-gray-400">
+        <div className="flex items-center gap-4 mt-3 text-sm text-gray-500">
           <span>{creator.subscriberCount || 0} {t('subscribers')}</span>
           <span>{creator.postCount || 0} {t('posts')}</span>
         </div>
         
         <Button 
-          className={`w-full mt-4 ${isSubscribed ? 'bg-gray-700' : 'bg-gradient-to-r from-pink-500 to-purple-600'}`}
+          className={`w-full mt-4 ${isSubscribed ? 'bg-pink-100 text-pink-600 hover:bg-pink-200' : 'bg-gradient-to-r from-pink-400 to-pink-600 text-white shadow-lg'}`}
           onClick={(e) => { e.stopPropagation(); onSubscribe(creator.id); }}
           disabled={isSubscribed}
         >
@@ -1292,44 +1341,44 @@ export default function App() {
     };
     
     return (
-      <Card className="bg-gray-900 border-gray-800">
+      <Card className="silver-card border-0 shadow-lg">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-3">
-            <Avatar>
+            <Avatar className="border-2 border-pink-200">
               <AvatarImage src={creator?.avatarUrl} />
-              <AvatarFallback>{creator?.displayName?.[0] || 'C'}</AvatarFallback>
+              <AvatarFallback className="bg-pink-100 text-pink-600">{creator?.displayName?.[0] || 'C'}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-white font-semibold">{creator?.displayName}</span>
+                <span className="text-pink-600 font-semibold">{creator?.displayName}</span>
                 {post.isPremium && (
-                  <Badge className="bg-pink-500/20 text-pink-400 border-pink-500/30">
+                  <Badge className="bg-pink-100 text-pink-600 border-pink-300">
                     <Lock className="w-3 h-3 mr-1" />
                     Premium
                   </Badge>
                 )}
               </div>
-              <span className="text-gray-400 text-sm">
+              <span className="text-gray-500 text-sm">
                 {new Date(post.createdAt).toLocaleDateString()}
               </span>
             </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-gray-400">
+                <Button variant="ghost" size="icon" className="text-gray-500 hover:text-pink-500">
                   <MoreHorizontal className="w-5 h-5" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem>
+              <DropdownMenuContent className="silver-card">
+                <DropdownMenuItem className="hover:bg-pink-50">
                   <Bookmark className="w-4 h-4 mr-2" />
                   Save
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem className="hover:bg-pink-50">
                   <Share2 className="w-4 h-4 mr-2" />
                   {t('share')}
                 </DropdownMenuItem>
                 {!isOwner && (
-                  <DropdownMenuItem className="text-red-400">
+                  <DropdownMenuItem className="text-red-500 hover:bg-red-50">
                     <Flag className="w-4 h-4 mr-2" />
                     {t('report')}
                   </DropdownMenuItem>
@@ -1341,7 +1390,7 @@ export default function App() {
         
         <CardContent>
           {/* Content */}
-          <p className="text-white mb-4">{post.content}</p>
+          <p className="text-gray-700 mb-4">{post.content}</p>
           
           {/* Media */}
           {post.mediaUrls?.length > 0 && (
@@ -1353,11 +1402,11 @@ export default function App() {
               )}
               
               {post.isLocked && (
-                <div className="absolute inset-0 bg-gray-900/80 flex flex-col items-center justify-center">
+                <div className="absolute inset-0 bg-white/80 flex flex-col items-center justify-center">
                   <Lock className="w-12 h-12 text-pink-500 mb-4" />
-                  <p className="text-white font-semibold mb-2">{t('locked')}</p>
+                  <p className="text-pink-600 font-semibold mb-2">{t('locked')}</p>
                   <Button 
-                    className="bg-gradient-to-r from-pink-500 to-purple-600"
+                    className="bg-gradient-to-r from-pink-400 to-pink-600 text-white shadow-lg"
                     onClick={() => onSubscribe?.(post.creatorId)}
                   >
                     {t('subscribe')} - €{creator?.subscriptionPrice || 9.99}{t('perMonth')}
@@ -1368,20 +1417,20 @@ export default function App() {
           )}
         </CardContent>
         
-        <CardFooter className="border-t border-gray-800 pt-4">
+        <CardFooter className="border-t border-pink-100 pt-4">
           <div className="flex items-center gap-6">
             <button 
-              className="flex items-center gap-2 text-gray-400 hover:text-pink-500 transition"
+              className="flex items-center gap-2 text-gray-500 hover:text-pink-500 transition"
               onClick={() => onLike?.(post.id)}
             >
               <Heart className="w-5 h-5" />
               <span>{post.likeCount || 0}</span>
             </button>
-            <button className="flex items-center gap-2 text-gray-400 hover:text-blue-500 transition">
+            <button className="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition">
               <MessageCircle className="w-5 h-5" />
               <span>{post.commentCount || 0}</span>
             </button>
-            <button className="flex items-center gap-2 text-gray-400 hover:text-green-500 transition">
+            <button className="flex items-center gap-2 text-gray-500 hover:text-green-500 transition">
               <Share2 className="w-5 h-5" />
             </button>
           </div>
@@ -1407,14 +1456,14 @@ export default function App() {
     
     if (!expanded && !isOpen) {
       return (
-        <Card className="bg-gray-900 border-gray-800 mb-6 cursor-pointer hover:border-pink-500/50 transition" onClick={() => setIsOpen(true)}>
+        <Card className="silver-card border-0 shadow-lg mb-6 cursor-pointer hover:shadow-xl transition" onClick={() => setIsOpen(true)}>
           <CardContent className="py-4">
             <div className="flex items-center gap-3">
-              <Avatar>
+              <Avatar className="border-2 border-pink-200">
                 <AvatarImage src={user?.avatarUrl} />
-                <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
+                <AvatarFallback className="bg-pink-100 text-pink-600">{user?.displayName?.[0] || 'U'}</AvatarFallback>
               </Avatar>
-              <span className="text-gray-400">What's on your mind?</span>
+              <span className="text-gray-500">What's on your mind?</span>
             </div>
           </CardContent>
         </Card>
@@ -1422,21 +1471,21 @@ export default function App() {
     }
     
     return (
-      <Card className="bg-gray-900 border-gray-800 mb-6">
+      <Card className="silver-card border-0 shadow-lg mb-6">
         <CardContent className="pt-6">
           <Textarea
-            className="bg-gray-800 border-gray-700 text-white mb-4 min-h-[100px]"
+            className="bg-white border-pink-200 text-gray-800 mb-4 min-h-[100px] focus:border-pink-400"
             placeholder="What's on your mind?"
             value={content}
             onChange={(e) => setContent(e.target.value)}
           />
           
           <div className="flex items-center gap-4 mb-4">
-            <Button variant="outline" size="sm" className="text-gray-400 border-gray-700">
+            <Button variant="outline" size="sm" className="text-pink-500 border-pink-300 hover:bg-pink-50">
               <Image className="w-4 h-4 mr-2" />
               Photo
             </Button>
-            <Button variant="outline" size="sm" className="text-gray-400 border-gray-700">
+            <Button variant="outline" size="sm" className="text-pink-500 border-pink-300 hover:bg-pink-50">
               <Video className="w-4 h-4 mr-2" />
               Video
             </Button>
@@ -1445,11 +1494,11 @@ export default function App() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Switch checked={isPremium} onCheckedChange={setIsPremium} />
-              <Label className="text-gray-400">Premium content</Label>
+              <Label className="text-gray-600">Premium content</Label>
               {isPremium && (
                 <Input
                   type="number"
-                  className="w-24 bg-gray-800 border-gray-700 text-white"
+                  className="w-24 bg-white border-pink-200 text-gray-800"
                   placeholder="Price"
                   value={price}
                   onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
@@ -1459,12 +1508,12 @@ export default function App() {
             
             <div className="flex gap-2">
               {!expanded && (
-                <Button variant="ghost" onClick={() => setIsOpen(false)}>
+                <Button variant="ghost" className="text-gray-500" onClick={() => setIsOpen(false)}>
                   {t('cancel')}
                 </Button>
               )}
               <Button 
-                className="bg-gradient-to-r from-pink-500 to-purple-600"
+                className="bg-gradient-to-r from-pink-400 to-pink-600 text-white shadow-lg"
                 onClick={handleSubmit}
                 disabled={!content.trim()}
               >
@@ -1493,29 +1542,29 @@ export default function App() {
     return (
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="border-gray-700 text-white">
+          <Button variant="outline" className="border-pink-300 text-pink-500 hover:bg-pink-50">
             {t('editProfile')}
           </Button>
         </DialogTrigger>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white">
+        <DialogContent className="silver-card border-0 shadow-2xl">
           <DialogHeader>
-            <DialogTitle>{t('editProfile')}</DialogTitle>
+            <DialogTitle className="text-pink-600">{t('editProfile')}</DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4">
             <div>
-              <Label>{t('displayName')}</Label>
+              <Label className="text-gray-600">{t('displayName')}</Label>
               <Input
-                className="bg-gray-800 border-gray-700 text-white"
+                className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
                 value={formData.displayName}
                 onChange={(e) => setFormData({ ...formData, displayName: e.target.value })}
               />
             </div>
             
             <div>
-              <Label>{t('bio')}</Label>
+              <Label className="text-gray-600">{t('bio')}</Label>
               <Textarea
-                className="bg-gray-800 border-gray-700 text-white"
+                className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
                 value={formData.bio}
                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
               />
@@ -1523,10 +1572,10 @@ export default function App() {
             
             {user?.isCreator && (
               <div>
-                <Label>{t('subscriptionPrice')} (€)</Label>
+                <Label className="text-gray-600">{t('subscriptionPrice')} (€)</Label>
                 <Input
                   type="number"
-                  className="bg-gray-800 border-gray-700 text-white"
+                  className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
                   value={formData.subscriptionPrice}
                   onChange={(e) => setFormData({ ...formData, subscriptionPrice: parseFloat(e.target.value) || 0 })}
                 />
@@ -1535,8 +1584,8 @@ export default function App() {
           </div>
           
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
-            <Button className="bg-pink-500 hover:bg-pink-600" onClick={handleSubmit}>{t('save')}</Button>
+            <Button variant="ghost" className="text-gray-500" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
+            <Button className="bg-gradient-to-r from-pink-400 to-pink-600 text-white" onClick={handleSubmit}>{t('save')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -1550,29 +1599,29 @@ export default function App() {
     return (
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="border-gray-700 text-white">
+          <Button variant="outline" className="border-pink-300 text-pink-500 hover:bg-pink-50">
             {t('edit')}
           </Button>
         </DialogTrigger>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white">
+        <DialogContent className="silver-card border-0 shadow-2xl">
           <DialogHeader>
-            <DialogTitle>{t('subscriptionPrice')}</DialogTitle>
+            <DialogTitle className="text-pink-600">{t('subscriptionPrice')}</DialogTitle>
           </DialogHeader>
           
           <div>
-            <Label>{t('monthlySubscription')} (€)</Label>
+            <Label className="text-gray-600">{t('monthlySubscription')} (€)</Label>
             <Input
               type="number"
-              className="bg-gray-800 border-gray-700 text-white"
+              className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
               value={price}
               onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
             />
           </div>
           
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
+            <Button variant="ghost" className="text-gray-500" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
             <Button 
-              className="bg-pink-500 hover:bg-pink-600" 
+              className="bg-gradient-to-r from-pink-400 to-pink-600 text-white" 
               onClick={() => { onUpdate({ subscriptionPrice: price }); setIsOpen(false); }}
             >
               {t('save')}
@@ -1593,31 +1642,31 @@ export default function App() {
     return (
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="border-pink-500 text-pink-500 hover:bg-pink-500/10">
+          <Button variant="outline" className="border-pink-400 text-pink-500 hover:bg-pink-50">
             <Gift className="w-4 h-4 mr-2" />
             {t('sendTip')}
           </Button>
         </DialogTrigger>
-        <DialogContent className="bg-gray-900 border-gray-800 text-white">
+        <DialogContent className="silver-card border-0 shadow-2xl">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-pink-500" />
+            <DialogTitle className="text-pink-600 flex items-center gap-2">
+              <Gift className="w-5 h-5" />
               {t('sendTip')} to {creator?.displayName}
             </DialogTitle>
-            <DialogDescription className="text-gray-400">
+            <DialogDescription className="text-gray-500">
               Show your support with a tip
             </DialogDescription>
           </DialogHeader>
           
           <div className="space-y-4">
             <div>
-              <Label>{t('tipAmount')}</Label>
-              <div className="flex gap-2 mt-2">
+              <Label className="text-gray-600">{t('tipAmount')}</Label>
+              <div className="flex gap-2 mt-2 flex-wrap">
                 {presetAmounts.map(preset => (
                   <Button
                     key={preset}
                     variant={amount === preset ? 'default' : 'outline'}
-                    className={amount === preset ? 'bg-pink-500' : 'border-gray-700'}
+                    className={amount === preset ? 'bg-gradient-to-r from-pink-400 to-pink-600 text-white' : 'border-pink-300 text-pink-500 hover:bg-pink-50'}
                     onClick={() => setAmount(preset)}
                   >
                     €{preset}
@@ -1627,19 +1676,19 @@ export default function App() {
             </div>
             
             <div>
-              <Label>{t('customAmount')}</Label>
+              <Label className="text-gray-600">{t('customAmount')}</Label>
               <Input
                 type="number"
-                className="bg-gray-800 border-gray-700 text-white"
+                className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
                 value={amount}
                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
               />
             </div>
             
             <div>
-              <Label>Message (optional)</Label>
+              <Label className="text-gray-600">Message (optional)</Label>
               <Textarea
-                className="bg-gray-800 border-gray-700 text-white"
+                className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
                 placeholder="Add a message..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -1648,9 +1697,9 @@ export default function App() {
           </div>
           
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
+            <Button variant="ghost" className="text-gray-500" onClick={() => setIsOpen(false)}>{t('cancel')}</Button>
             <Button 
-              className="bg-gradient-to-r from-pink-500 to-purple-600" 
+              className="bg-gradient-to-r from-pink-400 to-pink-600 text-white" 
               onClick={() => { onTip(creator.id, amount, message); setIsOpen(false); }}
             >
               {t('send')} €{amount}
@@ -1698,15 +1747,15 @@ export default function App() {
     
     return (
       <>
-        <CardHeader className="border-b border-gray-800">
+        <CardHeader className="border-b border-pink-100">
           <div className="flex items-center gap-3">
-            <Avatar>
+            <Avatar className="border-2 border-pink-200">
               <AvatarImage src={otherParticipant?.avatarUrl} />
-              <AvatarFallback>{otherParticipant?.displayName?.[0] || 'U'}</AvatarFallback>
+              <AvatarFallback className="bg-pink-100 text-pink-600">{otherParticipant?.displayName?.[0] || 'U'}</AvatarFallback>
             </Avatar>
             <div>
-              <CardTitle className="text-white text-lg">{otherParticipant?.displayName}</CardTitle>
-              <p className="text-gray-400 text-sm">@{otherParticipant?.username}</p>
+              <CardTitle className="text-pink-600 text-lg">{otherParticipant?.displayName}</CardTitle>
+              <p className="text-gray-500 text-sm">@{otherParticipant?.username}</p>
             </div>
           </div>
         </CardHeader>
@@ -1721,8 +1770,8 @@ export default function App() {
                 <div
                   className={`max-w-[70%] rounded-2xl px-4 py-2 ${
                     msg.senderId === user.id 
-                      ? 'bg-pink-500 text-white' 
-                      : 'bg-gray-800 text-white'
+                      ? 'bg-gradient-to-r from-pink-400 to-pink-600 text-white' 
+                      : 'bg-pink-100 text-gray-800'
                   }`}
                 >
                   {msg.content}
@@ -1732,16 +1781,16 @@ export default function App() {
           </ScrollArea>
         </CardContent>
         
-        <CardFooter className="border-t border-gray-800 p-4">
+        <CardFooter className="border-t border-pink-100 p-4">
           <div className="flex gap-2 w-full">
             <Input
-              className="bg-gray-800 border-gray-700 text-white"
+              className="bg-white border-pink-200 text-gray-800 focus:border-pink-400"
               placeholder={t('typeMessage')}
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
             />
-            <Button className="bg-pink-500 hover:bg-pink-600" onClick={sendMessage}>
+            <Button className="bg-gradient-to-r from-pink-400 to-pink-600 text-white" onClick={sendMessage}>
               <Send className="w-4 h-4" />
             </Button>
           </div>
@@ -1773,11 +1822,14 @@ export default function App() {
         return (
           <MainLayout>
             <div className="max-w-2xl mx-auto p-4 pb-20">
-              <h1 className="text-2xl font-bold text-white mb-6">{t('notifications')}</h1>
-              <Card className="bg-gray-900 border-gray-800">
+              <h1 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+                <Bell className="w-6 h-6" />
+                {t('notifications')}
+              </h1>
+              <Card className="silver-card border-0 shadow-lg">
                 <CardContent className="py-12 text-center">
-                  <Bell className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                  <p className="text-gray-400">No notifications yet</p>
+                  <Bell className="w-12 h-12 text-pink-300 mx-auto mb-4" />
+                  <p className="text-gray-500">No notifications yet</p>
                 </CardContent>
               </Card>
             </div>
@@ -1787,21 +1839,24 @@ export default function App() {
         return (
           <MainLayout>
             <div className="max-w-2xl mx-auto p-4 pb-20">
-              <h1 className="text-2xl font-bold text-white mb-6">{t('settings')}</h1>
-              <Card className="bg-gray-900 border-gray-800">
+              <h1 className="text-2xl font-bold text-pink-600 mb-6 flex items-center gap-2">
+                <Settings className="w-6 h-6" />
+                {t('settings')}
+              </h1>
+              <Card className="silver-card border-0 shadow-lg">
                 <CardContent className="py-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <Label className="text-white">{t('language')}</Label>
-                      <p className="text-gray-400 text-sm">Choose your preferred language</p>
+                      <Label className="text-pink-600">{t('language')}</Label>
+                      <p className="text-gray-500 text-sm">Choose your preferred language</p>
                     </div>
                     <LanguageSelector />
                   </div>
-                  <Separator className="bg-gray-800" />
+                  <Separator className="bg-pink-200" />
                   <div className="flex items-center justify-between">
                     <div>
-                      <Label className="text-white">Dark Mode</Label>
-                      <p className="text-gray-400 text-sm">Enable dark mode</p>
+                      <Label className="text-pink-600">Snow Effect ❄️</Label>
+                      <p className="text-gray-500 text-sm">Enable snow animation</p>
                     </div>
                     <Switch defaultChecked />
                   </div>
