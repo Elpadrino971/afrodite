@@ -718,7 +718,7 @@ export async function PUT(request, { params }) {
     // Route: PUT /api/user/:id
     if (pathSegments[0] === 'user' && pathSegments[1]) {
       const userId = pathSegments[1];
-      const { displayName, bio, avatarUrl, bannerUrl, subscriptionPrice, isCreator } = body;
+      const { displayName, bio, avatarUrl, bannerUrl, subscriptionPrice, isCreator, subscriberCount, totalEarnings, isVerified } = body;
       
       const updateData = {
         updatedAt: new Date().toISOString(),
@@ -730,6 +730,9 @@ export async function PUT(request, { params }) {
       if (bannerUrl !== undefined) updateData.bannerUrl = bannerUrl;
       if (subscriptionPrice !== undefined) updateData.subscriptionPrice = subscriptionPrice;
       if (isCreator !== undefined) updateData.isCreator = isCreator;
+      if (subscriberCount !== undefined) updateData.subscriberCount = subscriberCount;
+      if (totalEarnings !== undefined) updateData.totalEarnings = totalEarnings;
+      if (isVerified !== undefined) updateData.isVerified = isVerified;
       
       const result = await db.collection('users').findOneAndUpdate(
         { id: userId },
