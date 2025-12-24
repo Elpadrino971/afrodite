@@ -1,16 +1,19 @@
-import './globals.css'
+import './globals.css';
 
 export const metadata = {
-  title: 'Next.js MongoDB Template',
-  description: 'A simple template with App Router, MongoDB, and shadcn/ui',
-}
+  title: 'FanHub - Premium Content Platform',
+  description: 'Connect with your favorite creators and access exclusive content',
+  icons: {
+    icon: '/favicon.ico',
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className="dark">
+      <body className="bg-gray-950 text-white antialiased">
         {children}
       </body>
     </html>
-  )
+  );
 }
